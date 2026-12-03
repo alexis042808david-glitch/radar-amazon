@@ -57,6 +57,10 @@ function categoria(o) {
   for (const [k, c] of Object.entries(CFG.intereses)) { if (!c.activo) continue; const h = c.palabras.filter(p => new RegExp('\\b' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(t)).length; if (h > n) { n = h; mejor = k; } }
   return mejor || 'otro';
 }
+/* pestañas especiales por marca (ej. zapatos Guess, relojes Invicta) */
+const reMarca = p => new RegExp('\\b(' + p.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'i');
+function pestanaDe(o) { const t = o.titulo + ' ' + (o.producto || '') + ' ' + o.texto.slice(0, 300);
+  return (CFG.pestanasEspeciales || []).find(p => reMarca(p.marcas).test(t) && (o.categoria === p.categoria || (p.tambien && reMarca(p.tambien).test(o.titulo + ' ' + (o.producto || ''))))) || null; }
 const esAmazon = o => /amazon/i.test(o.titulo + ' ' + o.texto + ' ' + o.amazon + ' ' + o.enlace);
 const excluida = o => CFG.excluir.some(p => (o.titulo + ' ' + o.texto).toLowerCase().includes(p.toLowerCase()));
 
@@ -112,7 +116,7 @@ async function telegram(metodo, datos) {
 }
 function textoAviso(o) {
   const cat = (CFG.intereses[o.categoria] || {}).nombre || 'Otra';
-  const enc = o.relampago ? '⚡ OFERTA RELÁMPAGO' : o.minimo ? '📉 PRECIO MÁS BAJO VISTO' : o.deseo ? '🎯 LISTA DE DESEOS' : '🔥 OFERTA EXCEPCIONAL';
+  const enc = o.marcaEspecial ? '⭐ ' + o.marcaEspecial.toUpperCase() : o.relampago ? '⚡ OFERTA RELÁMPAGO' : o.minimo ? '📉 PRECIO MÁS BAJO VISTO' : o.deseo ? '🎯 LISTA DE DESEOS' : '🔥 OFERTA EXCEPCIONAL';
   return `<b>${enc}</b> · ${escH(cat)}\n<b>${escH(o.producto || o.titulo)}</b>\n` +
     `💲 <b>${usd(o.precio)}</b>${o.precioAntes ? ` <s>${usd(o.precioAntes)}</s>` : ''}${o.descuento ? ` · <b>-${o.descuento}%</b>` : ''}${o.puntaje != null ? ` · puntaje ${o.puntaje}/100` : ''}\n` +
     (o.motivo ? `🧠 ${escH(o.motivo)}\n` : '') + `🔗 ${escH(o.amazon || o.enlace)}`;
@@ -156,8 +160,10 @@ function textoAviso(o) {
     if (o.precio) { if (h && h.min && o.precio < h.min * 0.97) o.minimo = true; hist[k] = { min: Math.min(o.precio, (h && h.min) || Infinity), ult: o.precio, fecha: o.visto.slice(0, 10), veces: ((h && h.veces) || 0) + 1 }; }
     const c = CFG.intereses[o.categoria]; const deseo = (CFG.listaDeseos || []).find(d => (o.titulo + ' ' + (o.producto || '')).toLowerCase().includes(d.buscar.toLowerCase()) && o.precio && o.precio <= d.precioMaximoUSD);
     if (deseo) o.deseo = deseo.buscar;
+    const pes = pestanaDe(o); if (pes) { o.pestana = pes.id; if (pes.categoria && CFG.intereses[pes.categoria]) o.categoria = pes.categoria; }
     let alerta = false; const barato = o.precio != null && o.precio < A.precioMinimoUSD;
     if (deseo) alerta = true;
+    else if (pes && pes.avisarDesdeDescuento && (o.descuento || 0) >= pes.avisarDesdeDescuento && !barato) { alerta = true; o.marcaEspecial = pes.nombre; }
     else if (c && c.activo && !barato) {
       const d = o.descuento || 0; const s = o.puntaje;
       if (o.relampago && d >= A.relampagoDescuentoMinimo && (s == null || s >= A.puntajeMinimoGemini - 15)) alerta = true;
@@ -174,12 +180,12 @@ function textoAviso(o) {
   if (avisos.length > enviar.length) await telegram('sendMessage', { text: `…y ${avisos.length - enviar.length} ofertas excepcionales más. Véalas en la página del radar.` });
   /* 6. guardar */
   const limite = Date.now() - (CFG.guardarDias || 14) * 864e5;
-  const limpia = o => ({ id: o.id, titulo: o.titulo, producto: o.producto || '', categoria: o.categoria, precio: o.precio, precioAntes: o.precioAntes, descuento: o.descuento, puntaje: o.puntaje ?? null, motivo: o.motivo || '', tipo: o.tipo || (o.relampago ? 'relampago' : 'oferta'), relampago: !!o.relampago, minimo: !!o.minimo, deseo: o.deseo || '', excepcional: !!o.excepcional, avisado: !!o.avisado, img: o.img, enlace: o.enlace, amazon: o.amazon, fuente: o.fuente, visto: o.visto, ia: !!o.ia });
+  const limpia = o => ({ id: o.id, titulo: o.titulo, producto: o.producto || '', categoria: o.categoria, precio: o.precio, precioAntes: o.precioAntes, descuento: o.descuento, puntaje: o.puntaje ?? null, motivo: o.motivo || '', tipo: o.tipo || (o.relampago ? 'relampago' : 'oferta'), relampago: !!o.relampago, minimo: !!o.minimo, deseo: o.deseo || '', pestana: o.pestana || '', excepcional: !!o.excepcional, avisado: !!o.avisado, img: o.img, enlace: o.enlace, amazon: o.amazon, fuente: o.fuente, visto: o.visto, ia: !!o.ia });
   const lista = nuevas.map(limpia).concat(previas).filter(o => Date.parse(o.visto) > limite).slice(0, 800);
   escribir(F_OFERTAS, { actualizado: estado.ultimaRevision, ofertas: lista });
   Object.keys(vistos).forEach(k => { if (vistos[k] < Date.now() - 30 * 864e5) delete vistos[k]; }); escribir(F_VISTOS, vistos); escribir(F_HIST, hist);
   estado.duracionSeg = Math.round((Date.now() - t0) / 1000); estado.total = lista.length; estado.intereses = Object.fromEntries(Object.entries(CFG.intereses).map(([k, c]) => [k, { nombre: c.nombre, activo: c.activo, descuentoMinimo: c.descuentoMinimo }]));
-  estado.alarma = A; estado.listaDeseos = CFG.listaDeseos;
+  estado.alarma = A; estado.listaDeseos = CFG.listaDeseos; estado.pestanas = (CFG.pestanasEspeciales || []).map(p => ({ id: p.id, nombre: p.nombre, icono: p.icono || '⭐', marcas: p.marcas, categoria: p.categoria, tambien: p.tambien || [], avisarDesdeDescuento: p.avisarDesdeDescuento || 0 }));
   const prevE = leer(F_ESTADO, {}); estado.historialAvisos = [{ t: estado.ultimaRevision, nuevas: estado.nuevas, avisos: estado.avisos }].concat(prevE.historialAvisos || []).slice(0, 144);
   escribir(F_ESTADO, estado); log(`Listo: ${nuevas.length} nuevas · ${avisos.length} excepcionales · ${estado.avisos} avisos enviados · Gemini: ${estado.gemini}`);
 })().catch(e => { console.error('ERROR', e); process.exit(1); });
