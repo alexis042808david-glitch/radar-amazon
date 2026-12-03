@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-03T09:49:24.954Z",
+ "ultimaRevision": "2026-12-03T10:46:35.306Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -40,14 +40,34 @@
    "nombre": "DealNews · Amazon",
    "ok": true,
    "items": 46
+  },
+  {
+   "nombre": "Slickdeals · Guess zapatos",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Guess sneakers",
+   "ok": true,
+   "items": 13
+  },
+  {
+   "nombre": "Slickdeals · Invicta",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Invicta Amazon",
+   "ok": true,
+   "items": 25
   }
  ],
  "gemini": "gemini-flash-lite-latest",
- "nuevas": 42,
- "avisos": 2,
+ "nuevas": 68,
+ "avisos": 8,
  "errores": [],
- "duracionSeg": 332,
- "total": 258,
+ "duracionSeg": 69,
+ "total": 322,
  "intereses": {
   "tecnologia": {
    "nombre": "Tecnología",
@@ -82,7 +102,66 @@
    "precioMaximoUSD": 600
   }
  ],
+ "pestanas": [
+  {
+   "id": "guess-zapatos",
+   "nombre": "Zapatos Guess",
+   "icono": "👠",
+   "marcas": [
+    "guess",
+    "g by guess"
+   ],
+   "categoria": "zapatos",
+   "tambien": [
+    "shoe",
+    "shoes",
+    "sneaker",
+    "sneakers",
+    "boot",
+    "boots",
+    "bootie",
+    "sandal",
+    "sandals",
+    "heel",
+    "heels",
+    "pump",
+    "pumps",
+    "loafer",
+    "loafers",
+    "slide",
+    "slides",
+    "flat",
+    "flats",
+    "mule",
+    "mules",
+    "wedge",
+    "espadrille",
+    "slipper"
+   ],
+   "avisarDesdeDescuento": 30
+  },
+  {
+   "id": "invicta-relojes",
+   "nombre": "Relojes Invicta",
+   "icono": "⌚",
+   "marcas": [
+    "invicta"
+   ],
+   "categoria": "relojes",
+   "tambien": [
+    "watch",
+    "watches",
+    "reloj"
+   ],
+   "avisarDesdeDescuento": 40
+  }
+ ],
  "historialAvisos": [
+  {
+   "t": "2026-12-03T10:46:35.306Z",
+   "nuevas": 68,
+   "avisos": 8
+  },
   {
    "t": "2026-12-03T09:49:24.954Z",
    "nuevas": 42,
