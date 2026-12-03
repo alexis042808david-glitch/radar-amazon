@@ -68,7 +68,7 @@ async function gemini(ofertas) {
   const instr = `Eres un analista experto en ofertas de Amazon Estados Unidos. Te doy una lista de ofertas publicadas por la comunidad (pueden tener errores o ser ofertas mediocres).
 Para cada oferta devuelve un objeto JSON con estos campos:
 - i: el número de la oferta que te di
-- categoria: una de [${Object.keys(CFG.intereses).join(', ')}, otro]. Intereses del usuario: ${intereses}. "relojes" incluye smartwatches; "zapatos" incluye tenis, botas y sandalias.
+- categoria: una de [${Object.keys(CFG.intereses).join(', ')}, otro]. Intereses del usuario: ${intereses}. "relojes" incluye smartwatches; "zapatos" incluye tenis, botas y sandalias (no muebles ni organizadores de zapatos). "tecnologia" es SOLO electrónica y computación: computadores, celulares, tablets, componentes, almacenamiento, monitores, TV, audio, cámaras, consolas, redes, cargadores y smart home. Juguetes, LEGO, carros de juguete, herramientas, artículos de hogar, manualidades y ropa van en "otro".
 - producto: nombre corto y claro del producto en español (máximo 70 caracteres, conserva marca y modelo)
 - precio: precio de oferta en USD (número) o null
 - precioAntes: precio normal o de lista en USD (número) o null
