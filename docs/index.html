@@ -22,7 +22,8 @@
   .pt.mal { background: var(--rj); box-shadow: 0 0 10px var(--rj); } .pt.tarde { background: var(--am); box-shadow: 0 0 10px var(--am); }
   button, select, input { font: inherit; color: var(--tx); }
   .btn { background: var(--pan2); border: 1px solid var(--lin); border-radius: 9px; padding: 7px 12px; cursor: pointer; }
-  .btn:hover { border-color: var(--ac); } .btn.on { background: var(--ac); color: #04241C; border-color: var(--ac); font-weight: 700; }
+  .btn:hover { border-color: var(--ac); } .btn.esp { border-color: #FFB02088; } .btn.esp.on { background: var(--am); border-color: var(--am); color: #2A1A00; }
+  .espcab { background: linear-gradient(90deg, #FFB0201F, transparent); border: 1px solid #FFB02055; border-radius: 12px; padding: 12px 14px; color: var(--tx); } .espcab small { color: var(--tx2); } .btn.on { background: var(--ac); color: #04241C; border-color: var(--ac); font-weight: 700; }
   main { max-width: 1320px; margin: 0 auto; padding: 18px 22px 60px; }
   .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi { background: var(--pan); border: 1px solid var(--lin); border-radius: 12px; padding: 12px 14px; }
@@ -113,16 +114,26 @@
     var hoy = O.filter(function (o) { return Date.now() - Date.parse(o.visto) < 864e5; });
     var k = [['Ofertas de Amazon (24 h)', hoy.length, ''], ['Excepcionales (24 h)', hoy.filter(function (o) { return o.excepcional; }).length, 'ac'], ['Relámpago (24 h)', hoy.filter(function (o) { return o.relampago; }).length, 'am'], ['Mayor descuento (24 h)', (Math.max.apply(null, hoy.map(function (o) { return o.descuento || 0; }).concat([0])) || 0) + '%', ''], ['Avisos enviados a Telegram', O.filter(function (o) { return o.avisado; }).length, '']];
     $('kpis').innerHTML = k.map(function (x) { return '<div class="kpi ' + x[2] + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
-    var tabs = [['todo', 'Todo'], ['tecnologia', 'Tecnología'], ['relojes', 'Relojes'], ['zapatos', 'Zapatos'], ['relampago', '⚡ Relámpago'], ['otro', 'Otras']];
-    $('tabs').innerHTML = tabs.map(function (t) { var n = O.filter(function (o) { return t[0] === 'todo' || (t[0] === 'relampago' ? o.relampago : o.categoria === t[0]); }).length; return '<button class="btn ' + (F.cat === t[0] ? 'on' : '') + '" data-c="' + t[0] + '">' + t[1] + ' <small>' + n + '</small></button>'; }).join('');
+    var P = e.pestanas || []; var tabs = [['todo', 'Todo'], ['tecnologia', 'Tecnología'], ['relojes', 'Relojes'], ['zapatos', 'Zapatos']].concat(P.map(function (p) { return [p.id, p.icono + ' ' + p.nombre, 1]; })).concat([['relampago', '⚡ Relámpago'], ['otro', 'Otras']]);
+    $('tabs').innerHTML = tabs.map(function (t) { var n = O.filter(function (o) { return enTab(o, t[0]); }).length; return '<button class="btn ' + (t[2] ? 'esp ' : '') + (F.cat === t[0] ? 'on' : '') + '" data-c="' + t[0] + '">' + t[1] + ' <small>' + n + '</small></button>'; }).join('');
     $('tabs').querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { F.cat = b.dataset.c; guardarF(); pintar(); }; });
     var q = F.q.toLowerCase();
-    var L = O.filter(function (o) { return (F.cat === 'todo' || (F.cat === 'relampago' ? o.relampago : o.categoria === F.cat)) && (!F.exc || o.excepcional) && (o.descuento || 0) >= F.dmin && (!q || (o.titulo + ' ' + o.producto).toLowerCase().indexOf(q) >= 0); });
-    L.sort(function (a, b) { return F.ord === 's' ? (b.puntaje || 0) - (a.puntaje || 0) : F.ord === 'd' ? (b.descuento || 0) - (a.descuento || 0) : F.ord === 'p' ? (a.precio || 1e9) - (b.precio || 1e9) : Date.parse(b.visto) - Date.parse(a.visto); });
-    $('grid').innerHTML = L.length ? L.slice(0, 300).map(tarjeta).join('') : '<div class="vacio" style="grid-column:1/-1">No hay ofertas con estos filtros todavía. El radar revisa cada 10 minutos.</div>';
+    var esp = P.find(function (p) { return p.id === F.cat; });
+    var L = O.filter(function (o) { return enTab(o, F.cat) && (!F.exc || o.excepcional) && (o.descuento || 0) >= F.dmin && (!q || (o.titulo + ' ' + o.producto).toLowerCase().indexOf(q) >= 0); });
+    var ord = esp && F.ord === 't' ? 'd' : F.ord;
+    L.sort(function (a, b) { return ord === 's' ? (b.puntaje || 0) - (a.puntaje || 0) : ord === 'd' ? (b.descuento || 0) - (a.descuento || 0) : ord === 'p' ? (a.precio || 1e9) - (b.precio || 1e9) : Date.parse(b.visto) - Date.parse(a.visto); });
+    var cab = ''; if (esp) { var mej = L.filter(function (o) { return o.descuento; })[0]; cab = '<div class="espcab" style="grid-column:1/-1"><b>' + esc(esp.icono + ' Mejores descuentos · ' + esp.nombre) + '</b> · ' + L.length + ' oferta(s) en los últimos días' + (mej ? ' · la mejor: <b>-' + mej.descuento + '%</b> (' + esc(mej.producto || mej.titulo) + ' a ' + usd(mej.precio) + ')' : '') + (esp.avisarDesdeDescuento ? ' · alarma a Telegram desde <b>' + esp.avisarDesdeDescuento + '%</b>' : '') + '<br><small>Ordenadas de mayor a menor descuento. El radar busca la marca en Slickdeals cada 10 minutos.</small></div>'; }
+    $('grid').innerHTML = cab + (L.length ? L.slice(0, 300).map(tarjeta).join('') : '<div class="vacio" style="grid-column:1/-1">' + (esp ? 'Todavía no aparecen ofertas de ' + esc(esp.nombre) + '. Apenas alguien publique una, aparece aquí' + (esp.avisarDesdeDescuento ? ' y te llega a Telegram si pasa del ' + esp.avisarDesdeDescuento + '%' : '') + '.' : 'No hay ofertas con estos filtros todavía. El radar revisa cada 10 minutos.') + '</div>');
     var c = e.intereses || {}; $('conf').innerHTML = '<table><tr><th>Categoría</th><th>Activa</th><th>Descuento mínimo</th></tr>' + Object.keys(c).map(function (k) { return '<tr><td>' + esc(c[k].nombre) + '</td><td>' + (c[k].activo ? 'Sí' : 'No') + '</td><td>' + c[k].descuentoMinimo + ' %</td></tr>'; }).join('') + '</table>' +
       (e.alarma ? '<p>Puntaje mínimo de Gemini para alarma: <b>' + e.alarma.puntajeMinimoGemini + '</b> · Relámpago desde <b>' + e.alarma.relampagoDescuentoMinimo + ' %</b> · Precio mínimo <b>' + usd(e.alarma.precioMinimoUSD) + '</b></p>' : '') +
       ((e.listaDeseos || []).length ? '<p>Lista de deseos: ' + e.listaDeseos.map(function (d) { return '<b>' + esc(d.buscar) + '</b> ≤ ' + usd(d.precioMaximoUSD); }).join(' · ') + '</p>' : '');
+  }
+  function enTab(o, id) {
+    if (id === 'todo') return true; if (id === 'relampago') return o.relampago;
+    var p = (D.estado.pestanas || []).find(function (x) { return x.id === id; });
+    if (!p) return o.categoria === id; if (o.pestana) return o.pestana === id;
+    var t = (o.titulo + ' ' + (o.producto || '')).toLowerCase(); var hay = function (L) { return (L || []).some(function (w) { return new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(t); }); };
+    return hay(p.marcas) && (o.categoria === p.categoria || hay(p.tambien));
   }
   function tarjeta(o) {
     var b = (o.relampago ? '<span class="bd rel">⚡ RELÁMPAGO</span>' : '') + (o.excepcional ? '<span class="bd exc">EXCEPCIONAL</span>' : '') + (o.minimo ? '<span class="bd min">PRECIO MÁS BAJO VISTO</span>' : '') + (o.deseo ? '<span class="bd des">🎯 ' + esc(o.deseo) + '</span>' : '');
