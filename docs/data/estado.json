@@ -1,1 +1,92 @@
-{}
+{
+ "ultimaRevision": "2026-12-03T04:30:31.809Z",
+ "fuentes": [
+  {
+   "nombre": "Slickdeals · Portada",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Populares",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Hot Deals",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Amazon lightning",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Amazon relojes",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Amazon zapatos",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "Slickdeals · Amazon tecnología",
+   "ok": true,
+   "items": 25
+  },
+  {
+   "nombre": "DealNews · Amazon",
+   "ok": true,
+   "items": 45
+  }
+ ],
+ "gemini": "sin clave (se usaron reglas)",
+ "nuevas": 154,
+ "avisos": 0,
+ "errores": [],
+ "duracionSeg": 11,
+ "total": 154,
+ "intereses": {
+  "tecnologia": {
+   "nombre": "Tecnología",
+   "activo": true,
+   "descuentoMinimo": 40
+  },
+  "relojes": {
+   "nombre": "Relojes",
+   "activo": true,
+   "descuentoMinimo": 40
+  },
+  "zapatos": {
+   "nombre": "Zapatos",
+   "activo": true,
+   "descuentoMinimo": 50
+  }
+ },
+ "alarma": {
+  "puntajeMinimoGemini": 70,
+  "relampagoDescuentoMinimo": 25,
+  "precioMinimoUSD": 15,
+  "maxAvisosPorRevision": 12,
+  "soloAmazon": true
+ },
+ "listaDeseos": [
+  {
+   "buscar": "Garmin Fenix",
+   "precioMaximoUSD": 450
+  },
+  {
+   "buscar": "Apple Watch Ultra",
+   "precioMaximoUSD": 600
+  }
+ ],
+ "historialAvisos": [
+  {
+   "t": "2026-12-03T04:30:31.809Z",
+   "nuevas": 154,
+   "avisos": 0
+  }
+ ]
+}
