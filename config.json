@@ -1,0 +1,51 @@
+{
+  "_ayuda": "Configuración del Radar de ofertas Amazon. Puede editar este archivo desde GitHub (lápiz ✎). Los cambios se aplican en la siguiente revisión (cada 10 minutos).",
+  "zonaHoraria": "America/Bogota",
+  "intereses": {
+    "tecnologia": {
+      "nombre": "Tecnología",
+      "activo": true,
+      "descuentoMinimo": 40,
+      "palabras": ["laptop", "notebook", "macbook", "ipad", "tablet", "iphone", "samsung galaxy", "smartphone", "phone", "monitor", "ssd", "nvme", "hard drive", "gpu", "graphics card", "rtx", "ryzen", "intel core", "headphones", "earbuds", "airpods", "soundbar", "speaker", "tv", "oled", "camera", "gopro", "drone", "router", "mesh wifi", "keyboard", "mouse", "gaming", "playstation", "xbox", "nintendo", "kindle", "echo", "fire tv", "charger", "power bank", "projector", "printer", "smart home"]
+    },
+    "relojes": {
+      "nombre": "Relojes",
+      "activo": true,
+      "descuentoMinimo": 40,
+      "palabras": ["watch", "smartwatch", "reloj", "garmin", "apple watch", "galaxy watch", "fitbit", "amazfit", "casio", "g-shock", "seiko", "citizen", "timex", "invicta", "fossil", "tissot", "bulova", "orient", "suunto", "coros"]
+    },
+    "zapatos": {
+      "nombre": "Zapatos",
+      "activo": true,
+      "descuentoMinimo": 50,
+      "palabras": ["shoe", "shoes", "sneaker", "sneakers", "boot", "boots", "running shoe", "trainer", "sandals", "loafer", "nike", "adidas", "new balance", "asics", "brooks", "hoka", "skechers", "puma", "reebok", "under armour", "vans", "converse", "clarks", "timberland", "salomon", "merrell", "on cloud", "saucony", "crocs"]
+    }
+  },
+  "alarma": {
+    "puntajeMinimoGemini": 70,
+    "relampagoDescuentoMinimo": 25,
+    "precioMinimoUSD": 15,
+    "maxAvisosPorRevision": 12,
+    "soloAmazon": true
+  },
+  "listaDeseos": [
+    { "buscar": "Garmin Fenix", "precioMaximoUSD": 450 },
+    { "buscar": "Apple Watch Ultra", "precioMaximoUSD": 600 }
+  ],
+  "excluir": ["refurbished", "renewed", "reacondicionado", "used", "case only", "screen protector", "replacement band"],
+  "fuentes": [
+    { "nombre": "Slickdeals · Portada", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "Slickdeals · Populares", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "Slickdeals · Hot Deals", "url": "https://slickdeals.net/newsearch.php?searchin=first&forumchoice%5B%5D=9&rss=1" },
+    { "nombre": "Slickdeals · Amazon lightning", "url": "https://slickdeals.net/newsearch.php?q=amazon+lightning+deal&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "Slickdeals · Amazon relojes", "url": "https://slickdeals.net/newsearch.php?q=amazon+watch&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "Slickdeals · Amazon zapatos", "url": "https://slickdeals.net/newsearch.php?q=amazon+shoes&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "Slickdeals · Amazon tecnología", "url": "https://slickdeals.net/newsearch.php?q=amazon+laptop&searcharea=deals&searchin=first&rss=1" },
+    { "nombre": "DealNews · Amazon", "url": "https://www.dealnews.com/c142/Electronics/?rss=1" }
+  ],
+  "gemini": {
+    "modelos": ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"],
+    "maxOfertasPorLlamada": 40
+  },
+  "guardarDias": 14
+}
