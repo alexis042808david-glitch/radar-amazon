@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-03T07:00:46.029Z",
+ "ultimaRevision": "2026-12-03T09:49:24.954Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -39,15 +39,15 @@
   {
    "nombre": "DealNews · Amazon",
    "ok": true,
-   "items": 45
+   "items": 46
   }
  ],
- "gemini": "sin respuesta (se usaron reglas)",
- "nuevas": 36,
- "avisos": 3,
+ "gemini": "gemini-flash-lite-latest",
+ "nuevas": 42,
+ "avisos": 2,
  "errores": [],
- "duracionSeg": 39,
- "total": 216,
+ "duracionSeg": 332,
+ "total": 258,
  "intereses": {
   "tecnologia": {
    "nombre": "Tecnología",
@@ -83,6 +83,11 @@
   }
  ],
  "historialAvisos": [
+  {
+   "t": "2026-12-03T09:49:24.954Z",
+   "nuevas": 42,
+   "avisos": 2
+  },
   {
    "t": "2026-12-03T07:00:46.029Z",
    "nuevas": 36,
