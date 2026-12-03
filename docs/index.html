@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radar de ofertas Amazon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230B1220' stroke='%2322D3A6' stroke-width='2'/%3E%3Cpath d='M16 16 L27 9' stroke='%2322D3A6' stroke-width='2.5'/%3E%3Ccircle cx='21' cy='20' r='2.5' fill='%23FFB020'/%3E%3C/svg%3E">
+<style>
+  :root { --bg: #0B1220; --pan: #111A2E; --pan2: #16223B; --lin: #23314F; --tx: #E7ECF5; --tx2: #9AA8C2; --ac: #22D3A6; --am: #FFB020; --rj: #FF5C6C; --az: #5AA9FF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #12305033, transparent), var(--bg); color: var(--tx); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--lin); position: sticky; top: 0; background: #0B1220EE; backdrop-filter: blur(6px); z-index: 10; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .radar { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--ac); position: relative; overflow: hidden; background: repeating-radial-gradient(circle, transparent 0 7px, #22D3A622 7px 8px); }
+  .radar::after { content: ""; position: absolute; inset: 0; background: conic-gradient(from 0deg, #22D3A6AA, transparent 70deg); animation: gira 3s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .radar::after { animation: none; } }
+  h1 { font-size: 19px; margin: 0; letter-spacing: .02em; } h1 small { display: block; font-size: 12.5px; color: var(--tx2); font-weight: 500; letter-spacing: 0; }
+  .estado { margin-left: auto; display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--tx2); flex-wrap: wrap; }
+  .pt { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); display: inline-block; box-shadow: 0 0 10px var(--ac); }
+  .pt.mal { background: var(--rj); box-shadow: 0 0 10px var(--rj); } .pt.tarde { background: var(--am); box-shadow: 0 0 10px var(--am); }
+  button, select, input { font: inherit; color: var(--tx); }
+  .btn { background: var(--pan2); border: 1px solid var(--lin); border-radius: 9px; padding: 7px 12px; cursor: pointer; }
+  .btn:hover { border-color: var(--ac); } .btn.on { background: var(--ac); color: #04241C; border-color: var(--ac); font-weight: 700; }
+  main { max-width: 1320px; margin: 0 auto; padding: 18px 22px 60px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--pan); border: 1px solid var(--lin); border-radius: 12px; padding: 12px 14px; }
+  .kpi span { font-size: 12.5px; color: var(--tx2); display: block; } .kpi b { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .kpi.am b { color: var(--am); } .kpi.ac b { color: var(--ac); }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; background: var(--pan); border: 1px solid var(--lin); border-radius: 12px; padding: 10px 12px; }
+  .filtros input[type=search], .filtros select { background: var(--pan2); border: 1px solid var(--lin); border-radius: 9px; padding: 7px 10px; }
+  .filtros input[type=search] { min-width: 220px; flex: 1; }
+  .filtros label { font-size: 13px; color: var(--tx2); display: flex; gap: 6px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card { background: var(--pan); border: 1px solid var(--lin); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .card.exc { border-color: #22D3A666; box-shadow: 0 0 0 1px #22D3A633, 0 8px 30px #22D3A614; }
+  .card.rel { border-color: #FFB02088; box-shadow: 0 0 0 1px #FFB02044, 0 8px 30px #FFB02018; }
+  .img { height: 170px; background: #fff center/contain no-repeat; position: relative; }
+  .badges { position: absolute; left: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .bd { font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 3px 8px; letter-spacing: .02em; }
+  .bd.rel { background: var(--am); color: #2A1A00; } .bd.exc { background: var(--ac); color: #04241C; } .bd.min { background: var(--az); color: #021A33; } .bd.des { background: #B57BFF; color: #1E0838; }
+  .pct { position: absolute; right: 8px; top: 8px; background: var(--rj); color: #fff; font-weight: 900; border-radius: 10px; padding: 4px 9px; font-size: 16px; }
+  .cuerpo { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cat { font-size: 11.5px; color: var(--tx2); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+  .nom { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+  .precio { display: flex; align-items: baseline; gap: 8px; } .precio b { font-size: 22px; color: var(--ac); font-variant-numeric: tabular-nums; } .precio s { color: var(--tx2); }
+  .ia { font-size: 13px; color: #C9D3E6; background: var(--pan2); border-radius: 9px; padding: 7px 9px; }
+  .score { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--tx2); }
+  .barra { flex: 1; height: 6px; background: var(--lin); border-radius: 3px; overflow: hidden; } .barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--am), var(--ac)); border-radius: 3px; }
+  .pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--lin); font-size: 12.5px; color: var(--tx2); }
+  .pie a { color: #04241C; background: var(--ac); text-decoration: none; font-weight: 800; border-radius: 9px; padding: 7px 12px; }
+  .vacio { text-align: center; color: var(--tx2); padding: 60px 20px; background: var(--pan); border: 1px dashed var(--lin); border-radius: 14px; }
+  .aviso { background: #FFB0201A; border: 1px solid #FFB02055; color: #FFD27A; border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; font-size: 13.5px; }
+  details.conf { background: var(--pan); border: 1px solid var(--lin); border-radius: 12px; padding: 10px 14px; margin-top: 22px; color: var(--tx2); font-size: 13.5px; } details.conf summary { cursor: pointer; color: var(--tx); font-weight: 700; }
+  details.conf table { border-collapse: collapse; margin-top: 8px; } details.conf td, details.conf th { padding: 4px 12px 4px 0; text-align: left; }
+  .toast { position: fixed; right: 18px; bottom: 18px; background: var(--am); color: #2A1A00; font-weight: 800; border-radius: 12px; padding: 12px 16px; box-shadow: 0 10px 30px #0008; z-index: 30; max-width: 360px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } header { padding: 12px 14px; } main { padding: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="radar" aria-hidden="true"></div><h1>Radar de ofertas Amazon<small>Tecnología · Relojes · Zapatos · analizado con Gemini</small></h1></div>
+  <div class="estado"><span id="est"><span class="pt"></span> Cargando…</span><button class="btn" id="bSon" title="Alarma sonora y notificación del navegador mientras esta página esté abierta">🔔 Alarma en esta página: no</button><button class="btn" id="bAct">↻ Actualizar</button></div>
+</header>
+<main>
+  <div id="avisos"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="filtros">
+    <div id="tabs" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <input type="search" id="q" placeholder="Buscar producto o marca…" aria-label="Buscar">
+    <label>Descuento mín. <select id="dmin"><option value="0">Todos</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option></select></label>
+    <label>Ordenar <select id="ord"><option value="t">Más recientes</option><option value="s">Mejor puntaje IA</option><option value="d">Mayor descuento</option><option value="p">Menor precio</option></select></label>
+    <label><input type="checkbox" id="soloExc"> Solo excepcionales</label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <details class="conf"><summary>Configuración actual del radar</summary><div id="conf"></div><p>Para cambiarla, edite <b>config.json</b> en su repositorio de GitHub (botón ✎). Se aplica en la siguiente revisión.</p></details>
+</main>
+<script>
+(function () {
+  'use strict';
+  var D = { ofertas: [], estado: {} }, F = { cat: 'todo', q: '', dmin: 0, ord: 't', exc: false }, VISTOS = null, SON = false;
+  try { SON = localStorage.getItem('radar-son') === '1'; F = Object.assign(F, JSON.parse(localStorage.getItem('radar-filtros') || '{}')); } catch (e) { }
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var usd = function (n) { return n == null ? '' : '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  var hace = function (iso) { var m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? 'ahora' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; };
+  var CAT = { tecnologia: 'Tecnología', relojes: 'Relojes', zapatos: 'Zapatos', otro: 'Otras' };
+  function guardarF() { try { localStorage.setItem('radar-filtros', JSON.stringify(F)); } catch (e) { } }
+  async function cargar() {
+    try {
+      var r = await Promise.all([fetch('data/ofertas.json?t=' + Date.now(), { cache: 'no-store' }).then(function (x) { return x.json(); }), fetch('data/estado.json?t=' + Date.now(), { cache: 'no-store' }).then(function (x) { return x.json(); }).catch(function () { return {}; })]);
+      D.ofertas = r[0].ofertas || []; D.estado = r[1] || {}; alarma(); pintar();
+    } catch (e) { $('est').innerHTML = '<span class="pt mal"></span> Todavía no hay datos (la primera revisión puede tardar unos minutos)'; pintar(); }
+  }
+  function alarma() {
+    var exc = D.ofertas.filter(function (o) { return o.excepcional; }).map(function (o) { return o.id; });
+    if (VISTOS === null) { VISTOS = new Set(exc); return; }
+    var nuevas = D.ofertas.filter(function (o) { return o.excepcional && !VISTOS.has(o.id); }); exc.forEach(function (i) { VISTOS.add(i); });
+    if (!nuevas.length) return; var o = nuevas[0]; var t = (o.relampago ? '⚡ Relámpago: ' : '🔥 ') + (o.producto || o.titulo) + ' ' + usd(o.precio) + (o.descuento ? ' (-' + o.descuento + '%)' : '');
+    var d = document.createElement('div'); d.className = 'toast'; d.textContent = t + (nuevas.length > 1 ? ' y ' + (nuevas.length - 1) + ' más' : ''); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 12000);
+    if (SON) { pitido(); try { if (Notification.permission === 'granted') new Notification('Radar de ofertas Amazon', { body: t, icon: o.img || undefined }); } catch (e) { } }
+  }
+  function pitido() { try { var c = new (window.AudioContext || window.webkitAudioContext)(); [0, .25, .5].forEach(function (s, i) { var o = c.createOscillator(), g = c.createGain(); o.frequency.value = i === 2 ? 1320 : 880; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.0001, c.currentTime + s); g.gain.exponentialRampToValueAtTime(.3, c.currentTime + s + .02); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + s + .2); o.start(c.currentTime + s); o.stop(c.currentTime + s + .22); }); } catch (e) { } }
+  function pintar() {
+    var e = D.estado, O = D.ofertas;
+    if (e.ultimaRevision) { var min = (Date.now() - Date.parse(e.ultimaRevision)) / 60000; var malas = (e.fuentes || []).filter(function (f) { return !f.ok; }).length;
+      $('est').innerHTML = '<span class="pt ' + (min > 40 ? 'mal' : min > 20 || malas ? 'tarde' : '') + '"></span> Última revisión ' + hace(e.ultimaRevision) + ' · IA: ' + esc(e.gemini || '—'); }
+    var av = []; if (e.ultimaRevision && (Date.now() - Date.parse(e.ultimaRevision)) > 40 * 60000) av.push('El radar no ha revisado en más de 40 minutos. Revise en GitHub › Actions que el flujo «Radar de ofertas Amazon» esté activo.');
+    (e.fuentes || []).filter(function (f) { return !f.ok; }).forEach(function (f) { av.push('Fuente sin respuesta: ' + esc(f.nombre) + ' (' + esc(f.error) + ')'); });
+    if (e.gemini && /sin clave/.test(e.gemini)) av.push('Gemini no está conectado: falta el secreto GEMINI_API_KEY. El radar funciona con reglas básicas.');
+    $('avisos').innerHTML = av.map(function (a) { return '<div class="aviso">' + a + '</div>'; }).join('');
+    var hoy = O.filter(function (o) { return Date.now() - Date.parse(o.visto) < 864e5; });
+    var k = [['Ofertas de Amazon (24 h)', hoy.length, ''], ['Excepcionales (24 h)', hoy.filter(function (o) { return o.excepcional; }).length, 'ac'], ['Relámpago (24 h)', hoy.filter(function (o) { return o.relampago; }).length, 'am'], ['Mayor descuento (24 h)', (Math.max.apply(null, hoy.map(function (o) { return o.descuento || 0; }).concat([0])) || 0) + '%', ''], ['Avisos enviados a Telegram', O.filter(function (o) { return o.avisado; }).length, '']];
+    $('kpis').innerHTML = k.map(function (x) { return '<div class="kpi ' + x[2] + '"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
+    var tabs = [['todo', 'Todo'], ['tecnologia', 'Tecnología'], ['relojes', 'Relojes'], ['zapatos', 'Zapatos'], ['relampago', '⚡ Relámpago'], ['otro', 'Otras']];
+    $('tabs').innerHTML = tabs.map(function (t) { var n = O.filter(function (o) { return t[0] === 'todo' || (t[0] === 'relampago' ? o.relampago : o.categoria === t[0]); }).length; return '<button class="btn ' + (F.cat === t[0] ? 'on' : '') + '" data-c="' + t[0] + '">' + t[1] + ' <small>' + n + '</small></button>'; }).join('');
+    $('tabs').querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { F.cat = b.dataset.c; guardarF(); pintar(); }; });
+    var q = F.q.toLowerCase();
+    var L = O.filter(function (o) { return (F.cat === 'todo' || (F.cat === 'relampago' ? o.relampago : o.categoria === F.cat)) && (!F.exc || o.excepcional) && (o.descuento || 0) >= F.dmin && (!q || (o.titulo + ' ' + o.producto).toLowerCase().indexOf(q) >= 0); });
+    L.sort(function (a, b) { return F.ord === 's' ? (b.puntaje || 0) - (a.puntaje || 0) : F.ord === 'd' ? (b.descuento || 0) - (a.descuento || 0) : F.ord === 'p' ? (a.precio || 1e9) - (b.precio || 1e9) : Date.parse(b.visto) - Date.parse(a.visto); });
+    $('grid').innerHTML = L.length ? L.slice(0, 300).map(tarjeta).join('') : '<div class="vacio" style="grid-column:1/-1">No hay ofertas con estos filtros todavía. El radar revisa cada 10 minutos.</div>';
+    var c = e.intereses || {}; $('conf').innerHTML = '<table><tr><th>Categoría</th><th>Activa</th><th>Descuento mínimo</th></tr>' + Object.keys(c).map(function (k) { return '<tr><td>' + esc(c[k].nombre) + '</td><td>' + (c[k].activo ? 'Sí' : 'No') + '</td><td>' + c[k].descuentoMinimo + ' %</td></tr>'; }).join('') + '</table>' +
+      (e.alarma ? '<p>Puntaje mínimo de Gemini para alarma: <b>' + e.alarma.puntajeMinimoGemini + '</b> · Relámpago desde <b>' + e.alarma.relampagoDescuentoMinimo + ' %</b> · Precio mínimo <b>' + usd(e.alarma.precioMinimoUSD) + '</b></p>' : '') +
+      ((e.listaDeseos || []).length ? '<p>Lista de deseos: ' + e.listaDeseos.map(function (d) { return '<b>' + esc(d.buscar) + '</b> ≤ ' + usd(d.precioMaximoUSD); }).join(' · ') + '</p>' : '');
+  }
+  function tarjeta(o) {
+    var b = (o.relampago ? '<span class="bd rel">⚡ RELÁMPAGO</span>' : '') + (o.excepcional ? '<span class="bd exc">EXCEPCIONAL</span>' : '') + (o.minimo ? '<span class="bd min">PRECIO MÁS BAJO VISTO</span>' : '') + (o.deseo ? '<span class="bd des">🎯 ' + esc(o.deseo) + '</span>' : '');
+    return '<article class="card ' + (o.relampago ? 'rel' : o.excepcional ? 'exc' : '') + '"><div class="img" style="' + (o.img ? 'background-image:url(\'' + esc(o.img) + '\')' : 'background:#1B2742') + '"><div class="badges">' + b + '</div>' + (o.descuento ? '<div class="pct">-' + o.descuento + '%</div>' : '') + '</div>' +
+      '<div class="cuerpo"><div class="cat">' + esc(CAT[o.categoria] || o.categoria) + (o.tipo && o.tipo !== 'oferta' && o.tipo !== 'relampago' ? ' · ' + esc(o.tipo.replace('_', ' ')) : '') + '</div><div class="nom">' + esc(o.producto || o.titulo) + '</div>' +
+      '<div class="precio"><b>' + usd(o.precio) + '</b>' + (o.precioAntes ? '<s>' + usd(o.precioAntes) + '</s>' : '') + '</div>' +
+      (o.puntaje != null ? '<div class="score">IA <div class="barra"><i style="width:' + o.puntaje + '%"></i></div><b style="color:var(--tx)">' + o.puntaje + '</b></div>' : '') + (o.motivo ? '<div class="ia">🧠 ' + esc(o.motivo) + '</div>' : '') + '</div>' +
+      '<div class="pie"><span>' + esc(hace(o.visto)) + ' · ' + esc((o.fuente || '').replace(/^.*· /, '')) + '</span><a href="' + esc(o.amazon || o.enlace) + '" target="_blank" rel="noopener noreferrer">Ver oferta ›</a></div></article>';
+  }
+  $('q').value = F.q; $('dmin').value = String(F.dmin); $('ord').value = F.ord; $('soloExc').checked = F.exc;
+  $('q').oninput = function () { F.q = this.value; guardarF(); pintar(); }; $('dmin').onchange = function () { F.dmin = +this.value; guardarF(); pintar(); }; $('ord').onchange = function () { F.ord = this.value; guardarF(); pintar(); }; $('soloExc').onchange = function () { F.exc = this.checked; guardarF(); pintar(); };
+  var bS = $('bSon'); var pS = function () { bS.textContent = '🔔 Alarma en esta página: ' + (SON ? 'sí' : 'no'); bS.classList.toggle('on', SON); }; pS();
+  bS.onclick = function () { SON = !SON; try { localStorage.setItem('radar-son', SON ? '1' : '0'); } catch (e) { } pS(); if (SON) { pitido(); try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) { } } };
+  $('bAct').onclick = cargar; cargar(); setInterval(cargar, 120000); setInterval(pintar, 60000);
+})();
+</script>
+</body>
+</html>
