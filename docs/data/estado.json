@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-04T13:59:09.973Z",
+ "ultimaRevision": "2026-12-04T15:06:02.222Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -39,7 +39,7 @@
   {
    "nombre": "DealNews · Amazon",
    "ok": true,
-   "items": 39
+   "items": 43
   },
   {
    "nombre": "Slickdeals · Guess zapatos",
@@ -49,7 +49,7 @@
   {
    "nombre": "Slickdeals · Guess sneakers",
    "ok": true,
-   "items": 13
+   "items": 14
   },
   {
    "nombre": "Slickdeals · Invicta",
@@ -62,11 +62,11 @@
    "items": 25
   }
  ],
- "gemini": "gemini-flash-latest",
- "nuevas": 27,
- "avisos": 0,
+ "gemini": "gemini-flash-lite-latest",
+ "nuevas": 32,
+ "avisos": 4,
  "errores": [],
- "duracionSeg": 164,
+ "duracionSeg": 33,
  "total": 800,
  "intereses": {
   "tecnologia": {
@@ -157,6 +157,11 @@
   }
  ],
  "historialAvisos": [
+  {
+   "t": "2026-12-04T15:06:02.222Z",
+   "nuevas": 32,
+   "avisos": 4
+  },
   {
    "t": "2026-12-04T13:59:09.973Z",
    "nuevas": 27,
