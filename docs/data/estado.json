@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-07T10:40:33.568Z",
+ "ultimaRevision": "2026-12-07T11:44:05.202Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -157,6 +157,11 @@
   }
  ],
  "historialAvisos": [
+  {
+   "t": "2026-12-07T11:44:05.202Z",
+   "nuevas": 22,
+   "avisos": 1
+  },
   {
    "t": "2026-12-07T10:40:33.568Z",
    "nuevas": 22,
