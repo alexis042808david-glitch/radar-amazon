@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-24T03:21:32.581Z",
+ "ultimaRevision": "2026-12-24T04:21:49.326Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -63,10 +63,10 @@
   }
  ],
  "gemini": "gemini-flash-lite-latest",
- "nuevas": 22,
- "avisos": 1,
+ "nuevas": 18,
+ "avisos": 0,
  "errores": [],
- "duracionSeg": 23,
+ "duracionSeg": 56,
  "total": 800,
  "intereses": {
   "tecnologia": {
@@ -157,6 +157,11 @@
   }
  ],
  "historialAvisos": [
+  {
+   "t": "2026-12-24T04:21:49.326Z",
+   "nuevas": 18,
+   "avisos": 0
+  },
   {
    "t": "2026-12-24T03:21:32.581Z",
    "nuevas": 22,
@@ -871,11 +876,6 @@
    "t": "2026-12-19T13:08:09.598Z",
    "nuevas": 5,
    "avisos": 0
-  },
-  {
-   "t": "2026-12-19T12:15:55.792Z",
-   "nuevas": 6,
-   "avisos": 2
   }
  ]
 }
