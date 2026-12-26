@@ -1,5 +1,5 @@
 {
- "ultimaRevision": "2026-12-26T05:44:51.989Z",
+ "ultimaRevision": "2026-12-26T06:22:21.683Z",
  "fuentes": [
   {
    "nombre": "Slickdeals · Portada",
@@ -39,7 +39,7 @@
   {
    "nombre": "DealNews · Amazon",
    "ok": true,
-   "items": 30
+   "items": 29
   },
   {
    "nombre": "Slickdeals · Guess zapatos",
@@ -62,11 +62,11 @@
    "items": 25
   }
  ],
- "gemini": "gemini-flash-latest",
- "nuevas": 6,
+ "gemini": "sin respuesta (se usaron reglas)",
+ "nuevas": 5,
  "avisos": 0,
  "errores": [],
- "duracionSeg": 306,
+ "duracionSeg": 20,
  "total": 800,
  "intereses": {
   "tecnologia": {
@@ -157,6 +157,11 @@
   }
  ],
  "historialAvisos": [
+  {
+   "t": "2026-12-26T06:22:21.683Z",
+   "nuevas": 5,
+   "avisos": 0
+  },
   {
    "t": "2026-12-26T05:44:51.989Z",
    "nuevas": 6,
@@ -871,11 +876,6 @@
    "t": "2026-12-21T10:02:02.278Z",
    "nuevas": 20,
    "avisos": 0
-  },
-  {
-   "t": "2026-12-21T09:04:45.444Z",
-   "nuevas": 8,
-   "avisos": 2
   }
  ]
 }
