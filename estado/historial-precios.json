@@ -56610,10 +56610,10 @@
   "veces": 1
  },
  "bicicleta estática magnética cursor": {
-  "min": 100,
-  "ult": 100,
-  "fecha": "2026-12-25",
-  "veces": 1
+  "min": 99.99,
+  "ult": 99.99,
+  "fecha": "2026-12-26",
+  "veces": 2
  },
  "power bank nobis 20000mah 35w": {
   "min": 13.99,
@@ -59216,6 +59216,30 @@
  "cárdigan de punto para mujer kirundo": {
   "min": 12.99,
   "ult": 12.99,
+  "fecha": "2026-12-26",
+  "veces": 1
+ },
+ "abrigo para perro 2xl con arnés queenmore": {
+  "min": 14.24,
+  "ult": 14.24,
+  "fecha": "2026-12-26",
+  "veces": 1
+ },
+ "paquete de 6 calcetines para niña under armour": {
+  "min": 3.7,
+  "ult": 3.7,
+  "fecha": "2026-12-26",
+  "veces": 1
+ },
+ "suplemento omega 3 nature made 1200 mg 60": {
+  "min": 6.65,
+  "ult": 6.65,
+  "fecha": "2026-12-26",
+  "veces": 1
+ },
+ "probiótico nature s bounty 30 cápsulas": {
+  "min": 6.24,
+  "ult": 6.24,
   "fecha": "2026-12-26",
   "veces": 1
  }
