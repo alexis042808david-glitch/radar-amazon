@@ -1,6 +1,30 @@
 {
- "actualizado": "2026-12-26T07:30:45.273Z",
+ "actualizado": "2026-12-26T08:19:10.635Z",
  "ofertas": [
+  {
+   "id": "thread-20590599",
+   "titulo": "34-Oz Valentina Salsa Picante Mexican Sauce $3.38",
+   "producto": "Salsa Picante Valentina 34 oz",
+   "categoria": "otro",
+   "precio": 3.38,
+   "precioAntes": 35,
+   "descuento": 90,
+   "puntaje": 40,
+   "motivo": "Precio regular bajo para una salsa popular, pero no representa un descuento excepcional ni un mínimo histórico notable.",
+   "tipo": "oferta",
+   "relampago": false,
+   "minimo": false,
+   "deseo": "",
+   "pestana": "",
+   "excepcional": false,
+   "avisado": false,
+   "img": "https://static.slickdealscdn.com/attachment/3/2/8/3/7/2/3/1/300x300/23081247.thumb",
+   "enlace": "https://slickdeals.net/f/20590599-34-oz-valentina-salsa-picante-mexican-sauce-3-38?utm_source=rss&utm_content=&utm_medium=RSS2",
+   "amazon": "",
+   "fuente": "Slickdeals · Hot Deals",
+   "visto": "2026-12-26T08:19:19.220Z",
+   "ia": true
+  },
   {
    "id": "thread-20587878",
    "titulo": "Select Accounts: 100-Ct Nature's Bounty Calcium Magnesium & Zinc Caplets 2 for $3.75 w/ S&S",
@@ -19175,30 +19199,6 @@
    "amazon": "",
    "fuente": "Slickdeals · Hot Deals",
    "visto": "2026-12-23T23:43:40.083Z",
-   "ia": true
-  },
-  {
-   "id": "thread-20580927",
-   "titulo": "ThermoMaven ProfessionaI Meat Digital Thermometer $7 + Free Shipping w/ Prime or $35+ Orders",
-   "producto": "Termómetro digital para carne ThermoMaven",
-   "categoria": "otro",
-   "precio": 6.99,
-   "precioAntes": 35,
-   "descuento": 80,
-   "puntaje": 50,
-   "motivo": "Buen precio para un termómetro de cocina digital usando código promocional, útil para asados y repostería.",
-   "tipo": "cupon",
-   "relampago": false,
-   "minimo": false,
-   "deseo": "",
-   "pestana": "",
-   "excepcional": false,
-   "avisado": false,
-   "img": "https://static.slickdealscdn.com/attachment/3/4/2/9/3/0/8/300x300/23055321.thumb",
-   "enlace": "https://slickdeals.net/f/20580927-thermomaven-professionai-meat-digital-thermometer-7-free-shipping-w-prime-or-35-orders?utm_source=rss&utm_content=&utm_medium=RSS2",
-   "amazon": "",
-   "fuente": "Slickdeals · Hot Deals",
-   "visto": "2026-12-23T23:43:40.084Z",
    "ia": true
   }
  ]
