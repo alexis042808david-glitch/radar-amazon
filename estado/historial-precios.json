@@ -55357,9 +55357,9 @@
  },
  "cárdigan ligero para mujer grace karin": {
   "min": 9.99,
-  "ult": 9.99,
-  "fecha": "2026-12-24",
-  "veces": 1
+  "ult": 10,
+  "fecha": "2026-12-27",
+  "veces": 2
  },
  "bidé no eléctrico samodra con doble boquilla": {
   "min": 24.99,
@@ -60680,6 +60680,54 @@
  "essentia agua alcalina ionizada 6 paquete": {
   "min": 4.94,
   "ult": 4.94,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "zuecos athlefit para mujer con plantilla de corcho": {
+  "min": 17.75,
+  "ult": 17.75,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "tinta labial dasique juicy dewy tint": {
+  "min": 7.5,
+  "ult": 7.5,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "caramelos life savers orange mints 12 bolsas": {
+  "min": 15.17,
+  "ult": 15.17,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "pack de 3 cables de carga 3 en": {
+  "min": 9.99,
+  "ult": 9.99,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "ampolla facial dr melaxin peel shot black rice": {
+  "min": 13.5,
+  "ult": 13.5,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "tijeras multiusos kitchenaid": {
+  "min": 7.99,
+  "ult": 7.99,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "medidor láser compacto klein tools 93ldm100c 100 pies": {
+  "min": 27.98,
+  "ult": 27.98,
+  "fecha": "2026-12-27",
+  "veces": 1
+ },
+ "paleta de rubor dasique blending mood cheek": {
+  "min": 15,
+  "ult": 15,
   "fecha": "2026-12-27",
   "veces": 1
  }
