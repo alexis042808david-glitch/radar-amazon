@@ -3835,9 +3835,9 @@
  },
  "lego speed champions ferrari 499p 77261": {
   "min": 23.99,
-  "ult": 23.99,
-  "fecha": "2026-12-04",
-  "veces": 1
+  "ult": 24,
+  "fecha": "2026-12-31",
+  "veces": 2
  },
  "klein tools modbox 18 pocket tool pouch": {
   "min": 19.99,
@@ -69494,6 +69494,54 @@
  "venta de dispositivos android y smartwatches en woot": {
   "min": 58,
   "ult": 58,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "suplemento drenaje linfático y riñones 120 cápsulas": {
+  "min": 5.99,
+  "ult": 5.99,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "chaqueta utilitaria field stream para hombre": {
+  "min": 13.97,
+  "ult": 13.97,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "aceite de motor sintético valvoline 5w 40 5": {
+  "min": 26.97,
+  "ult": 26.97,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "lego pokémon concierto de jigglypuff 72157": {
+  "min": 12,
+  "ult": 12,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "lego rosas colección botánica 40460": {
+  "min": 10.49,
+  "ult": 10.49,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "juego de dados de impacto gearwrench de 39": {
+  "min": 94.34,
+  "ult": 94.34,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "puntas para desarmador de impacto bosch 10 piezas": {
+  "min": 4.21,
+  "ult": 4.21,
+  "fecha": "2026-12-31",
+  "veces": 1
+ },
+ "mostaza marrón picante french s 12 oz 12": {
+  "min": 9.77,
+  "ult": 9.77,
   "fecha": "2026-12-31",
   "veces": 1
  }
