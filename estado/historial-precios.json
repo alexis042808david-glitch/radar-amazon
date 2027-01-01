@@ -7040,8 +7040,8 @@
  "smart tv 85 sony bravia 3 4k hdr": {
   "min": 848,
   "ult": 848,
-  "fecha": "2026-12-05",
-  "veces": 1
+  "fecha": "2027-01-01",
+  "veces": 2
  },
  "película the prestige 4k uhd blu ray digital": {
   "min": 17.59,
@@ -41384,8 +41384,8 @@
  "botella térmica contigo ashland chill 24 oz": {
   "min": 13.99,
   "ult": 13.99,
-  "fecha": "2026-12-18",
-  "veces": 1
+  "fecha": "2027-01-01",
+  "veces": 2
  },
  "masajeador de pies inalámbrico con calor lingteng": {
   "min": 24.99,
@@ -72848,6 +72848,96 @@
  "amazon kindle paperwhite signature edition 32gb": {
   "min": 199,
   "ult": 199,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "enjuague bucal listerine total care anticavity 1 l": {
+  "min": 4.89,
+  "ult": 4.89,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "tylenol cold flu severe 24 cápsulas": {
+  "min": 5.31,
+  "ult": 5.31,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "tratamiento facial neutrogena retinol sa pm 1 oz": {
+  "min": 6.54,
+  "ult": 6.54,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "audífonos inalámbricos jbl live buds 3 con anc": {
+  "min": 89.95,
+  "ult": 89.95,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "auriculares inalámbricos jbl tune 730bt over ear": {
+  "min": 44.95,
+  "ult": 44.95,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "toallitas desmaquillantes neutrogena night calming 50 uds": {
+  "min": 6.03,
+  "ult": 6.03,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "tenis minimalistas barefoot athmile para hombre": {
+  "min": 15.99,
+  "ult": 15.99,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "figura interactiva minecraft the creaking mattel 8": {
+  "min": 13.22,
+  "ult": 13.22,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "soplador de hojas inalámbrico wolfbox mt600 40v": {
+  "min": 99.99,
+  "ult": 99.99,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "libro harry potter y el cáliz de fuego": {
+  "min": 24.98,
+  "ult": 24.98,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "avatar the way of water blu ray 3d": {
+  "min": 22.39,
+  "ult": 22.39,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "cintas de grabado en relieve dymo 3 rollos": {
+  "min": 6.74,
+  "ult": 6.74,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "película darkman edición limitada steelbook 4k uhd": {
+  "min": 25.99,
+  "ult": 25.99,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "película r i p d 4k uhd blu": {
+  "min": 12.99,
+  "ult": 12.99,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "película aliens 4k uhd blu ray digital": {
+  "min": 19.19,
+  "ult": 19.19,
   "fecha": "2027-01-01",
   "veces": 1
  }
