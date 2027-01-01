@@ -15679,9 +15679,9 @@
  },
  "tiras nasales breathe right extra strength 26 unidades": {
   "min": 5.3,
-  "ult": 5.3,
-  "fecha": "2026-12-07",
-  "veces": 1
+  "ult": 6,
+  "fecha": "2027-01-01",
+  "veces": 2
  },
  "pantuflas tipo botín dearfoams moritz para mujer": {
   "min": 19.99,
@@ -71318,6 +71318,24 @@
  "fao schwarz set guitarra eléctrica infantil": {
   "min": 129.99,
   "ult": 129.99,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "limpiador facial espumoso aveeno calm restore 7 8": {
+  "min": 4.62,
+  "ult": 4.62,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "gel tratamiento antiacné differin adapaleno 0 1 45g": {
+  "min": 12.05,
+  "ult": 12.05,
+  "fecha": "2027-01-01",
+  "veces": 1
+ },
+ "limpiador facial hidratante differin daily oil free 6": {
+  "min": 4.7,
+  "ult": 4.7,
   "fecha": "2027-01-01",
   "veces": 1
  }
